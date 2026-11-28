@@ -1,4 +1,3 @@
-icon: fa-paw
 client_tabs:
     openclaw:
         view: openclaw_tab

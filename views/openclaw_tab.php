@@ -1,14 +1,4 @@
-<div id="lister" style="font-size: large; float: right;">
-    <a href="/show/listing/openclaw/openclaw" title="List">
-        <i class="btn btn-default tab-btn fa fa-list-alt"></i>
-    </a>
-</div>
-<div id="report_btn" style="font-size: large; float: right;">
-    <a href="/show/report/openclaw/openclaw" title="Report">
-        <i class="btn btn-default tab-btn fa fa-bar-chart-o"></i>
-    </a>
-</div>
-<h2><i class="fa fa-paw"></i> <span data-i18n="openclaw.title"></span></h2>
+<h2><span data-i18n="openclaw.title"></span></h2>
 
 <div id="openclaw-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 <div id="openclaw-tab" class="hide"></div>
