@@ -21,21 +21,41 @@ class Openclaw_controller extends Module_controller
      **/
     public function get_data($serial_number = '')
     {
-        jsonView(
-            Openclaw_model::select('openclaw.*')
+        $record = Openclaw_model::select('openclaw.*')
             ->whereSerialNumber($serial_number)
             ->filter()
             ->limit(1)
-            ->first()
-            ->toArray()
-        );
+            ->first();
+
+        jsonView($record ? $record->toArray() : []);
     }
 
     public function get_list($column = '')
     {
+        // Same pattern as jamf_connect / homebrew: sanitize then whitelist (no raw column from URL)
+        $column = preg_replace("/[^A-Za-z0-9_\-]+/", '', $column);
+
+        $allowed_columns = [
+            'summary',
+            'platform',
+            'app',
+            'cli',
+            'cli_version',
+            'state_dir',
+            'config',
+            'gateway_service',
+            'gateway_port',
+            'docker_container',
+            'docker_image',
+        ];
+
+        if (empty($column) || ! in_array($column, $allowed_columns, true)) {
+            jsonView([]);
+            return;
+        }
+
         jsonView(
-            Openclaw_model::select("openclaw.$column AS label")
-                ->selectRaw('count(*) AS count')
+            Openclaw_model::selectRaw("$column AS label, count(*) AS count")
                 ->filter()
                 ->groupBy($column)
                 ->orderBy('count', 'desc')

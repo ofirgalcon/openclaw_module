@@ -9,20 +9,19 @@ An OpenClaw detection module for munkireport based on https://github.com/knostic
 
 Detects and reports on OpenClaw instances.
 
-The following information is stored in the table:
+## Table Schema
 
-* Summary - Whether OpenClaw is present
-* Platform - Always Darwin for Macs
-* App -  (/Applications/OpenClaw.app)
-* CLI - (openclaw)
-* CLI Version - version
-* State Dir - (~/.openclaw)
-* Config - (~/.openclaw/openclaw.json)
-* Gateway Services - (launchd/systemd/schtasks)
-* Gateway Port - (default 18789)
-* Docker Container -
-* Docker Image -
-
+* summary - BOOLEAN - Whether OpenClaw is present
+* platform - TEXT - Platform (always Darwin for Macs)
+* app - TEXT - App path (`/Applications/OpenClaw.app`)
+* cli - TEXT - CLI binary name (`openclaw`)
+* cli_version - TEXT - CLI version
+* state_dir - TEXT - State directory (`~/.openclaw`)
+* config - TEXT - Config path (`~/.openclaw/openclaw.json`)
+* gateway_service - TEXT - Gateway service (launchd/systemd/schtasks)
+* gateway_port - TEXT - Gateway port (default 18789)
+* docker_container - TEXT - Docker container name, if any
+* docker_image - TEXT - Docker image name, if any
 
 ## Updates
 

@@ -5,10 +5,11 @@ i18n_title: openclaw.widget.summary_title
 icon: fa-laptop
 listing_link: /show/listing/openclaw/openclaw
 buttons:
-  - label: "0"
-    i18n_label: no
-    class: btn-success
   - label: "1"
     i18n_label: yes
     class: btn-danger
-
+    search_component: openclaw_summary_yes
+  - label: "0"
+    i18n_label: no
+    class: btn-success
+    search_component: openclaw_summary_no

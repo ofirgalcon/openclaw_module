@@ -1,4 +1,5 @@
 i18n_title: openclaw.listing.title
+js_link: module/openclaw/js/openclaw
 table:
     -   column: machine.computer_name
         i18n_header: listing.computername
@@ -8,7 +9,8 @@ table:
         i18n_header: serial
     -   column: openclaw.summary
         i18n_header: openclaw.column.summary
-        formatter: binaryYesNo
+        formatter: formatOpenClawYesNo
+        filter: openclawSummaryFilter
     -   column: openclaw.platform
         i18n_header: openclaw.column.platform
     -   column: openclaw.app
