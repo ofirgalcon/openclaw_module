@@ -35,26 +35,7 @@ class Openclaw_controller extends Module_controller
         // Same pattern as jamf_connect / homebrew: sanitize then whitelist (no raw column from URL)
         $column = preg_replace("/[^A-Za-z0-9_\-]+/", '', $column);
 
-        $allowed_columns = [
-            'summary',
-            'platform',
-            'app',
-            'cli',
-            'cli_version',
-            'state_dir',
-            'config',
-            'gateway_service',
-            'gateway_port',
-            'docker_container',
-            'docker_image',
-        ];
-
-        if (empty($column) || ! in_array($column, $allowed_columns, true)) {
-            jsonView([]);
-            return;
-        }
-
-        jsonView(
+jsonView(
             Openclaw_model::selectRaw("$column AS label, count(*) AS count")
                 ->filter()
                 ->groupBy($column)
